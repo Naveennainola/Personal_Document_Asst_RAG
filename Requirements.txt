@@ -1,0 +1,6 @@
+chromadb
+langchain-community
+langchain
+langchain-text-splitters
+pypdf
+tiktoken
