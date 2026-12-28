@@ -1,7 +1,7 @@
 import pypdf, os
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-print("File loading")
+
 text_splitter = RecursiveCharacterTextSplitter(
         separators = ["\n\n", "\n", ".", "!", "?", " "],
         chunk_size = 1024,
@@ -27,9 +27,9 @@ def chunkText(path) -> list[str]:
         return
 
     text = load_text(path)
+
+    print("Chunking started!!")
     chunks = text_splitter.split_text(text)
     print(f"Text chunking completed. Total chunks: {len(chunks)}")
-
+    
     return chunks
-
-print("File loaded!!")
