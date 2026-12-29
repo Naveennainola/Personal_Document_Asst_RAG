@@ -1,4 +1,5 @@
 /.venv3.12
 /chroma
-
+/_pycache__
+/vectorDB
 
