@@ -1,5 +1,8 @@
 import textChunker, embedChunks, vectorStore
 import random as rand
+import llm
+
+global collection
 
 def askPDF():
     """This function will ask users to enter the path where their document is placed"""
@@ -24,7 +27,17 @@ def askPDF():
     return True
 
 def handleQueries():
-    pass
+
+    flag = askPDF()
+    while True:
+        if not flag:
+            print("Something went wrong!")
+        else:
+            bool = llm.rag(collection)
+            if bool==True:
+                break
+    return True
+
 
 if __name__ == "__main__":
 

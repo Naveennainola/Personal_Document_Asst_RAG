@@ -14,7 +14,7 @@ def create_Collection(collectionName) -> any:
     print("Creating collection")
     collection = client.create_collection(
         name = collectionName,
-        metadatas = {
+        metadata = {
             "description": f"This is a collection with name {collectionName}"
         }
     )

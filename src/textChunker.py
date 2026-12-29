@@ -1,4 +1,5 @@
-import pypdf, os
+from pypdf import PdfReader
+import os
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
@@ -12,17 +13,19 @@ text_splitter = RecursiveCharacterTextSplitter(
 def load_text(path) -> str:
     
     PATH = path
-    pdf = pypdf.PdfReader(PATH)
+    pdf = PdfReader(PATH)
     print("PDF loaded")
 
-    text = pdf.extact_text()
+    text = """"""
+    for page in pdf.pages:
+        text += page.extract_text()
     print("Text extracted from the pdf")
 
     return text
 
 def chunkText(path) -> list[str]:
 
-    if not os.exists(path):
+    if not os.path.exists(path):
         print("Path does not exist")
         return
 
