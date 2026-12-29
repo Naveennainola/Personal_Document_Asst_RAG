@@ -4,3 +4,4 @@ langchain
 langchain-text-splitters
 pypdf
 tiktoken
+pypdf
